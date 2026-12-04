@@ -18,7 +18,7 @@ MAKEFUN_ENV_URL=http://127.0.0.1:8080 python3 main.py
 
 - Bitboard board (32 dark squares), full move generation: compulsory captures, multi-jumps, crowning ends the move. Moves are carried as small tuples and turned into square names once, at the root.
 - Negamax alpha-beta with principal variation search, late-move reductions, a transposition table, killer/history move ordering, and quiescence through forced captures (a leaf is never a position with a capture to make).
-- Iterative deepening under a fixed node budget per move (20,000 nodes in the opening, up to 60,000 with 4 or fewer pieces left, depth up to 30 there) — a fixed node count, never a clock, so a replayed trial plays the same moves.
+- Iterative deepening under a fixed node budget per move (16,000 nodes in the opening, up to 32,000 with 4 or fewer pieces left, depth up to 30 there) — a fixed node count, never a clock, so a replayed trial plays the same moves.
 - Evaluation: material (man 100, king 140) plus piece-square terms for men (advancement, centre) and kings (centralisation), a trade bonus that grows as pieces come off, and a king-approach term in endings with 6 or fewer pieces.
 - Local checks: move generation verified on the start position (7 legal moves) and a capture position; the root chooser returns the same move twice in a row (determinism).
 
