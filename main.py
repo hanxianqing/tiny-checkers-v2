@@ -100,7 +100,7 @@ def ch(B,W,K,y,q,legal):
  mv=gen(B,W,K,y)
  if len(mv)==1:return legal[0]
  n=(B|W).bit_count()
- CAP[0],MX[0]=(24000,30) if n<=4 else (18000,20) if n<=8 else (15000,14) if n<=12 else (12000,12)
+ CAP[0],MX[0]=(32000,30) if n<=4 else (24000,20) if n<=8 else (20000,14) if n<=12 else (16000,12)
  sc={};bm=mv[0];N[0]=0
  for d in range(2,MX[0]+1):
   mv.sort(key=lambda m:-sc.get(m,0));al=-10**9;cb=None;cs=-10**9
