@@ -1,4 +1,4 @@
-import json,os,sys,time,urllib.request as u
+import json,os,sys,urllib.request as u
 U=os.environ["MAKEFUN_ENV_URL"]
 def P(p,b):
  q=u.Request(U+p,data=json.dumps(b).encode())
@@ -6,7 +6,7 @@ def P(p,b):
   try:
    with u.urlopen(q) as r:return json.load(r)
   except u.HTTPError as x:return{"_":1}if p=="/move" and x.code==400 else sys.exit(1)
-  except u.URLError:time.sleep(.5)
+  except u.URLError:pass
  sys.exit(1)
 S=[-1]*128;J=[-1]*128;R=(1,1,-1,-1);F=(-1,1,-1,1)
 for i in range(128):
@@ -100,7 +100,7 @@ def ch(B,W,K,y,q,legal):
  mv=gen(B,W,K,y)
  if len(mv)==1:return legal[0]
  n=(B|W).bit_count()
- CAP[0],MX[0]=(32000,30) if n<=4 else (24000,20) if n<=8 else (20000,14) if n<=12 else (16000,12)
+ CAP[0],MX[0]=(24000,30) if n<=4 else (18000,20) if n<=8 else (15000,14) if n<=12 else (12000,12)
  sc={};bm=mv[0];N[0]=0
  for d in range(2,MX[0]+1):
   mv.sort(key=lambda m:-sc.get(m,0));al=-10**9;cb=None;cs=-10**9
@@ -124,7 +124,7 @@ def ps(t):
    if v%2==0:K|=1<<i
  return B,W,K,0 if b=="b" else 1,int(q)
 while True:
- g=P("/game",{})
+ g=P("/game",{});TT.clear()
  if g["status"]=="done":break
  while g["status"]=="your_move":
   p=g["position"];B,W,K,y,q=ps(p);m=ch(B,W,K,y,q,g["legal_moves"])
